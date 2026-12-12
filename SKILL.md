@@ -1,7 +1,7 @@
 ---
 name: serial-tftp
 description: 嵌入式串口交互 + TFTP 刷机一站式：串口连接/盲打登录/命令执行/故障排查 + 环境预检/模式判断/配网烧录/完成验证。
-version: 2.1.4
+version: 2.1.5
 category: devops
 metadata:
   agent:
@@ -440,3 +440,5 @@ mai_tftp
 
 Ingenic T32 家族，16MB SPI NOR Flash，U-Boot `mai_tftp` 命令。
 串口通道适用：设备离线 / adbd 挂死 / kernel panic / 首次刷机 / 全片重刷。
+
+**SigmaStar SSC035B 自研板（自研方案板）**：U-Boot 控制台**只有 URDMA 一条路**——在 U-Boot 里清 `URDMA_CTRL.DMA_MODE` 能让经典 UART 吐一个字符，但 U-Boot 自己的控制台从此**永久静默**（恢复 TX/RX DMA_EN、TXFIFO 都救不回，只能断电）。命令要按 ~4 ms/字符慢发，否则被截断。网络烧录用自研 `sfupgrade tftp` / `estar <script>`，PC 端 `tools/autoflash.py` 一把梭。细节见 qwiki `projects/openvela/20261212-ssc035b-sd-boot-nor-flash-chain.md`。

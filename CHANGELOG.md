@@ -2,15 +2,20 @@
 
 本文件记录版本历史。版本号定义在 SKILL.md frontmatter 的 `version` 字段（单一真相源）。
 
-## 2.1.4 (2026-11-03)
+## 2.1.5 (2026-12-12)
 
-### Changed
-- 脱敏：项目代号统一换占位符 `<项目A>`（发布闸门要求）
+### Added
+- **适用平台补「SigmaStar SSC035B 自研板（ihalo）」一行**（12-12 上板实测）：U-Boot 控制台只有 URDMA 一条路——在 U-Boot 里清 `URDMA_CTRL.DMA_MODE` 能让经典 UART 吐字符，但 U-Boot 自己的控制台从此**永久静默**（恢复 DMA_EN/TXFIFO 无效，只能断电）；命令按 ~4 ms/字符慢发；网络烧录走自研 `sfupgrade tftp` / `estar <script>`，PC 端 `tools/autoflash.py`。
+
+## 2.1.4 (2026-11-03)
 
 ### Added
 - **故障速查两行新条目**（都来自 11-03 <项目A> 现场）：
   1. 在 `login:` 提示符出现**之前**连发多条命令/用户名 → 触发 CRASH_COUNT_LIMIT 崩溃计数、getty 被杀，该 boot 再也没 shell、无网络恢复路径 ⇒ 只能物理断电。规则：登录前只发一个 CR，看到提示符再发用户名，一次一条等回显。
   2. `cat $(ls ...)` 类前景命令 glob 匹配为空 ⇒ `cat` 退化为读 stdin 独占串口 shell，表现为"命令发了毫无反应"。规则：先判空再 cat，或写脚本隔离。
+
+### Changed
+- 脱敏：项目代号统一换占位符 `<项目A>`（发布闸门要求）
 
 ## 2.1.3 (2026-11-02)
 
