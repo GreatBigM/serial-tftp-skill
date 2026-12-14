@@ -2,6 +2,11 @@
 
 本文件记录版本历史。版本号定义在 SKILL.md frontmatter 的 `version` 字段（单一真相源）。
 
+## 2.1.6 (2026-12-15)
+
+### Added
+- **适用平台 · SigmaStar SSC035B 段补「串口全静默」坑**（12-14 实证）：vendor `CONFIG_SYSDESC_SUPPORT` 全局打开会让 NuttX 的 UART/console 也切到 sysdesc 配置 ⇒ 上电起串口零输出、只能断电恢复；正确做法是按 TU 局部给 `drv_iic_nuttx.c` 加 `-DCONFIG_SYSDESC_SUPPORT=1`。
+
 ## 2.1.5 (2026-12-12)
 
 ### Added
